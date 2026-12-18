@@ -88,7 +88,7 @@ class ReadmeGenerator:
 
     def generate_toc(self) -> str:
         """Generate table of contents with anchor links."""
-        toc_lines = ["<details>", "<summary>点击展开</summary>", ""]
+        toc_lines = []
         categories = self._category_manager.list_all_categories()
 
         for category in categories:
@@ -97,7 +97,6 @@ class ReadmeGenerator:
                 anchor = self._generate_anchor(category.name)
                 toc_lines.append(f"- [{category.name}](#{anchor})")
 
-        toc_lines.extend(["", "</details>"])
         return "\n".join(toc_lines)
 
     @staticmethod
@@ -154,10 +153,9 @@ class ReadmeGenerator:
         if not all_algos:
             return ""
 
-        # Category header with anchor and back-to-top link
+        # Category header with anchor
         anchor = self._generate_anchor(category.name)
         lines.append(f'### {category.name} <a id="{anchor}"></a>')
-        lines.append('<a href="#目录">↑ 返回顶部</a>')
         lines.append("")
 
         # Get all algorithms with their subcategory info
@@ -198,8 +196,7 @@ class ReadmeGenerator:
             lines.append("|-----------|------|------|-------|------|")
 
             for algo, _ in algos:
-                badge = algo.get_year_badge()
-                name = self._escape_cell(f"{badge} {algo.name}" if badge else algo.name)
+                name = self._escape_cell(algo.name)
                 year = self._escape_cell(str(algo.year) if algo.year else "-")
                 time = self._escape_cell(algo.time_complexity)
                 space = self._escape_cell(algo.space_complexity or "-")
