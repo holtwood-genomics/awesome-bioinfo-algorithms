@@ -1,91 +1,53 @@
-<h1 align="center">Awesome Bioinformatics Algorithms</h1>
+# Awesome Bioinformatics Algorithms
 
-<p align="center">
-  <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
-  <a href="https://github.com/holtwood-genomics/awesome-bioinfo-algorithms/actions/workflows/ci.yml"><img src="https://github.com/holtwood-genomics/awesome-bioinfo-algorithms/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="http://creativecommons.org/publicdomain/zero/1.0/"><img src="https://img.shields.io/badge/License-CC0%201.0-lightgrey.svg" alt="License"></a>
-  <a href="https://github.com/holtwood-genomics/awesome-bioinfo-algorithms/blob/master/CITATION.cff"><img src="https://img.shields.io/badge/Cite%20Me-APA-blue" alt="Citation"></a>
-</p>
+这里收集生物信息学领域的常用算法。算法数据记录用途、时间/空间复杂度、年份、标签、论文和实现链接；当前收录 186 个算法，分为 16 类。
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Algorithms-186-blue.svg" alt="Algorithms">
-  <img src="https://img.shields.io/badge/Categories-16-green.svg" alt="Categories">
-  <img src="https://img.shields.io/badge/Tags-382-orange.svg" alt="Tags">
-  <img src="https://img.shields.io/badge/Python-3.11%2B-blue?logo=python" alt="Python">
-</p>
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+[![CI](https://github.com/holtwood-genomics/awesome-bioinfo-algorithms/actions/workflows/ci.yml/badge.svg)](https://github.com/holtwood-genomics/awesome-bioinfo-algorithms/actions/workflows/ci.yml)
+[![License: CC0 1.0](https://img.shields.io/badge/License-CC0%201.0-lightgrey.svg)](http://creativecommons.org/publicdomain/zero/1.0/)
 
-<p align="center">
-  <b>🧬 精选生物信息学算法合集，附时间/空间复杂度分析</b>
-</p>
+## 快速开始
 
-<p align="center">
-  <a href="CONTRIBUTING.md">🤝 贡献指南</a> • 
-  <a href="#citation">📚 引用</a>
-</p>
-
----
-
-## ✨ 亮点
-
-<table>
-<tr>
-<td width="50%">
-
-**🎯 面向研究者**
-- 186+ 精选算法
-- 时间/空间复杂度分析
-- 论文与实现链接
-- 分类标签体系
-
-</td>
-<td width="50%">
-
-**💻 面向开发者**
-- CLI 数据管理工具
-- 自动校验与生成
-- 结构化 YAML 数据
-- 完整测试覆盖
-
-</td>
-</tr>
-</table>
-
----
-
-## 🚀 快速开始
+浏览算法时直接查看下面的分类列表。需要检索、校验或二次加工数据时，可以使用仓库自带的 CLI：
 
 ```bash
-# 克隆仓库
 git clone https://github.com/holtwood-genomics/awesome-bioinfo-algorithms.git
 cd awesome-bioinfo-algorithms
 
-# 安装依赖（哈希锁定的依赖清单，项目本体不重新解析依赖）
+python3 -m venv .venv
+source .venv/bin/activate
 pip install --require-hashes -r requirements-dev.txt
 pip install -e . --no-deps
 
-# 校验数据
 python -m awesome_bioinfo validate
-
-# 查看统计
 python -m awesome_bioinfo stats
 ```
 
----
+## CLI
 
-## 📊 统计摘要
+```bash
+# 搜索算法
+python -m awesome_bioinfo search "alignment"
 
-| 指标 | 数值 |
-|:-------|------:|
-| 算法总数 | **186** |
-| 分类数量 | **16** |
-| 标签数量 | **382** |
+# 查看算法详情
+python -m awesome_bioinfo info smith-waterman
 
----
+# 对比两个算法
+python -m awesome_bioinfo compare smith-waterman needleman-wunsch
 
-## 📑 目录 <a id="目录"></a>
+# 导出结构化数据
+python -m awesome_bioinfo export --format json > algorithms.json
+```
 
-<details>
-<summary>点击展开</summary>
+## 统计摘要
+
+| 指标 | 数量 |
+|---|---:|
+| 算法 | 186 |
+| 分类 | 16 |
+| 标签 | 382 |
+
+## 目录 <a id="目录"></a>
 
 - [序列比对](#序列比对)
 - [序列组装](#序列组装)
@@ -103,10 +65,6 @@ python -m awesome_bioinfo stats
 - [空间组学](#空间组学)
 - [图基因组学](#图基因组学)
 - [蛋白质语言模型](#蛋白质语言模型)
-
-</details>
-
----
 
 ## 分类总览
 
@@ -130,21 +88,18 @@ python -m awesome_bioinfo stats
 | 蛋白质语言模型 | 9 | 基于大规模预训练模型的蛋白质分析算法 |
 
 
----
-
 ## 算法列表
 
 ### 序列比对 <a id="序列比对"></a>
-<a href="#目录">↑ 返回顶部</a>
 
 **双序列比对**
 
 | 算法 | 年份 | 时间复杂度 | 空间复杂度 | 标签 |
 |-----------|------|------|-------|------|
-| ⭐ BLAST | 1990 | O(mn) | O(mn) | `heuristic` `database-search` `classic` |
-| ⭐ Smith-Waterman | 1981 | O(mn) | O(mn) | `dynamic-programming` `local-alignment` `classic` |
-| ⭐ Needleman-Wunsch | 1970 | O(mn) | O(mn) | `dynamic-programming` `global-alignment` `classic` |
-| 🆕 WFA2-lib | 2023 | O(ns) | O(s) | `wavefront` `adaptive` `ultra-fast` |
+| BLAST | 1990 | O(mn) | O(mn) | `heuristic` `database-search` `classic` |
+| Smith-Waterman | 1981 | O(mn) | O(mn) | `dynamic-programming` `local-alignment` `classic` |
+| Needleman-Wunsch | 1970 | O(mn) | O(mn) | `dynamic-programming` `global-alignment` `classic` |
+| WFA2-lib | 2023 | O(ns) | O(s) | `wavefront` `adaptive` `ultra-fast` |
 | Minimap2 | 2018 | O(n) | O(n) | `minimizer` `long-read` `versatile` |
 | MMseqs2 | 2017 | O(mn) | O(m + n) | `clustering` `search` `fast` |
 | Edlib | 2017 | O(mn / w) | O(m) | `edit-distance` `bit-parallel` `fast` |
@@ -168,13 +123,12 @@ python -m awesome_bioinfo stats
 
 
 ### 序列组装 <a id="序列组装"></a>
-<a href="#目录">↑ 返回顶部</a>
 
 **从头组装**
 
 | 算法 | 年份 | 时间复杂度 | 空间复杂度 | 标签 |
 |-----------|------|------|-------|------|
-| 🆕 Verkko | 2023 | O(n log n) | O(n) | `t2t` `hybrid` `hifi` |
+| Verkko | 2023 | O(n log n) | O(n) | `t2t` `hybrid` `hifi` |
 | Hifiasm | 2021 | O(n log n) | O(n) | `hifi` `haplotype-aware` `long-read` |
 | Shasta | 2020 | O(n) | O(n) | `long-read` `fast` `run-length` |
 | Flye | 2019 | O(n log n) | O(n) | `repeat-graph` `long-read` `ont` |
@@ -196,13 +150,12 @@ python -m awesome_bioinfo stats
 
 
 ### 变异检测 <a id="变异检测"></a>
-<a href="#目录">↑ 返回顶部</a>
 
 **单核苷酸变异**
 
 | 算法 | 年份 | 时间复杂度 | 空间复杂度 | 标签 |
 |-----------|------|------|-------|------|
-| 🆕 DeepSomatic | 2024 | O(n * r) | O(r) | `deep-learning` `somatic` `cancer` |
+| DeepSomatic | 2024 | O(n * r) | O(r) | `deep-learning` `somatic` `cancer` |
 | Clair3 | 2022 | O(n * r) | O(r) | `long-read` `nanopore` `pacbio` |
 | Octopus | 2021 | O(n * h) | O(h) | `bayesian` `haplotype` `germline-somatic` |
 | DeepVariant | 2018 | O(n * r) | O(r) | `deep-learning` `cnn` `snp` |
@@ -215,7 +168,7 @@ python -m awesome_bioinfo stats
 
 | 算法 | 年份 | 时间复杂度 | 空间复杂度 | 标签 |
 |-----------|------|------|-------|------|
-| 🆕 Sniffles2 | 2023 | O(n * c) | O(n) | `structural-variant` `long-read` `breakpoint` |
+| Sniffles2 | 2023 | O(n * c) | O(n) | `structural-variant` `long-read` `breakpoint` |
 | cuteSV | 2020 | O(n * c) | O(n) | `structural-variant` `long-read` `clustering` |
 | GRIDSS | 2017 | O(n * c) | O(n) | `structural-variant` `breakend` `assembly-based` |
 | Manta | 2016 | O(n * c) | O(c) | `structural-variant` `graph-assembly` `clinical` |
@@ -224,7 +177,6 @@ python -m awesome_bioinfo stats
 
 
 ### 基因表达分析 <a id="基因表达分析"></a>
-<a href="#目录">↑ 返回顶部</a>
 
 **表达定量**
 
@@ -250,16 +202,15 @@ python -m awesome_bioinfo stats
 
 
 ### 蛋白质结构预测 <a id="蛋白质结构预测"></a>
-<a href="#目录">↑ 返回顶部</a>
 
 **从头预测**
 
 | 算法 | 年份 | 时间复杂度 | 空间复杂度 | 标签 |
 |-----------|------|------|-------|------|
-| 🆕 AlphaFold3 | 2024 | O(n^2) | O(n^2) | `deep-learning` `structure-prediction` `multi-modal` |
-| 🆕 Chai-1 | 2024 | O(n^2) | O(n^2) | `structure-prediction` `multi-modal` `drug-discovery` |
-| 🆕 Boltz-1 | 2024 | O(n^2) | O(n^2) | `structure-prediction` `open-source` `diffusion` |
-| 🆕 ESMFold | 2023 | O(n^2) | O(n^2) | `language-model` `single-sequence` `fast` |
+| AlphaFold3 | 2024 | O(n^2) | O(n^2) | `deep-learning` `structure-prediction` `multi-modal` |
+| Chai-1 | 2024 | O(n^2) | O(n^2) | `structure-prediction` `multi-modal` `drug-discovery` |
+| Boltz-1 | 2024 | O(n^2) | O(n^2) | `structure-prediction` `open-source` `diffusion` |
+| ESMFold | 2023 | O(n^2) | O(n^2) | `language-model` `single-sequence` `fast` |
 | OmegaFold | 2022 | O(n^2) | O(n^2) | `language-model` `single-sequence` `structure-prediction` |
 | OpenFold | 2022 | O(n^2) | O(n^2) | `open-source` `trainable` `structure-prediction` |
 | ColabFold | 2022 | O(n^2) | O(n^2) | `fast` `msa` `colab` |
@@ -270,7 +221,7 @@ python -m awesome_bioinfo stats
 
 | 算法 | 年份 | 时间复杂度 | 空间复杂度 | 标签 |
 |-----------|------|------|-------|------|
-| 🆕 Foldseek | 2023 | O(n) | O(n) | `structure-search` `fast` `3Di` |
+| Foldseek | 2023 | O(n) | O(n) | `structure-search` `fast` `3Di` |
 | I-TASSER | 2008 | O(n^3) | O(n^2) | `threading` `template-based` `fragment-assembly` |
 | TM-align | 2005 | O(n^3) | O(n^2) | `structure-alignment` `rmsd` `classic` |
 | Rosetta | 2003 | O(n^3) | O(n^2) | `energy-function` `monte-carlo` `protein-design` |
@@ -278,13 +229,12 @@ python -m awesome_bioinfo stats
 
 
 ### 系统发育分析 <a id="系统发育分析"></a>
-<a href="#目录">↑ 返回顶部</a>
 
 **距离法**
 
 | 算法 | 年份 | 时间复杂度 | 空间复杂度 | 标签 |
 |-----------|------|------|-------|------|
-| ⭐ Neighbor-Joining | 1987 | O(n^3) | O(n^2) | `distance-based` `tree-building` `classic` |
+| Neighbor-Joining | 1987 | O(n^3) | O(n^2) | `distance-based` `tree-building` `classic` |
 | FastTree | 2010 | O(n * s * log n) | O(n * s) | `tree-building` `approximate-likelihood` `scalable` |
 
 **特征法**
@@ -304,13 +254,12 @@ python -m awesome_bioinfo stats
 
 
 ### 功能注释 <a id="功能注释"></a>
-<a href="#目录">↑ 返回顶部</a>
 
 **同源性方法**
 
 | 算法 | 年份 | 时间复杂度 | 空间复杂度 | 标签 |
 |-----------|------|------|-------|------|
-| ⭐ BLAST-based Annotation | 1990 | O(mn) | O(m) | `sequence-similarity` `database-search` `classic` |
+| BLAST-based Annotation | 1990 | O(mn) | O(m) | `sequence-similarity` `database-search` `classic` |
 | Bakta | 2021 | O(n) | O(n) | `prokaryotic` `annotation` `standardized` |
 | KofamKOALA | 2020 | O(n * m) | O(m) | `kegg` `orthology` `annotation` |
 | OrthoFinder | 2019 | O(n^2) | O(n^2) | `orthology` `comparative-genomics` `gene-family` |
@@ -330,7 +279,6 @@ python -m awesome_bioinfo stats
 
 
 ### 数据压缩 <a id="数据压缩"></a>
-<a href="#目录">↑ 返回顶部</a>
 
 **专用压缩**
 
@@ -352,13 +300,12 @@ python -m awesome_bioinfo stats
 
 
 ### 单细胞基因组学 <a id="单细胞基因组学"></a>
-<a href="#目录">↑ 返回顶部</a>
 
 **细胞聚类与注释**
 
 | 算法 | 年份 | 时间复杂度 | 空间复杂度 | 标签 |
 |-----------|------|------|-------|------|
-| 🆕 scVI-tools | 2023 | O(c * g * e) | O(c * g) | `variational-autoencoder` `deep-learning` `batch-correction` |
+| scVI-tools | 2023 | O(c * g * e) | O(c * g) | `variational-autoencoder` `deep-learning` `batch-correction` |
 | scArches | 2022 | O(c * g * e) | O(c * g) | `reference-mapping` `transfer-learning` `surgery` |
 | CellTypist | 2022 | O(c * g) | O(c * g) | `cell-type` `annotation` `logistic-regression` |
 | scANVI | 2021 | O(c * g * e) | O(c * g) | `semi-supervised` `annotation` `deep-learning` |
@@ -381,13 +328,12 @@ python -m awesome_bioinfo stats
 
 
 ### 宏基因组学 <a id="宏基因组学"></a>
-<a href="#目录">↑ 返回顶部</a>
 
 **物种分类**
 
 | 算法 | 年份 | 时间复杂度 | 空间复杂度 | 标签 |
 |-----------|------|------|-------|------|
-| 🆕 MetaPhlAn 4 | 2023 | O(n * m) | O(m) | `marker-gene` `profiling` `enhanced` |
+| MetaPhlAn 4 | 2023 | O(n * m) | O(m) | `marker-gene` `profiling` `enhanced` |
 | Kraken2 | 2019 | O(n * k) | O(d) | `k-mer` `classification` `fast` |
 | QIIME 2 | 2019 | O(n * d) | O(n) | `pipeline` `microbiome` `diversity` |
 | mOTUs | 2017 | O(n * m) | O(m) | `marker-gene` `profiling` `universal` |
@@ -407,7 +353,6 @@ python -m awesome_bioinfo stats
 
 
 ### 表观基因组学 <a id="表观基因组学"></a>
-<a href="#目录">↑ 返回顶部</a>
 
 **ChIP-seq 分析**
 
@@ -427,7 +372,6 @@ python -m awesome_bioinfo stats
 
 
 ### 基因预测 <a id="基因预测"></a>
-<a href="#目录">↑ 返回顶部</a>
 
 **真核基因预测**
 
@@ -450,13 +394,12 @@ python -m awesome_bioinfo stats
 
 
 ### 群体遗传学 <a id="群体遗传学"></a>
-<a href="#目录">↑ 返回顶部</a>
 
 **选择信号检测**
 
 | 算法 | 年份 | 时间复杂度 | 空间复杂度 | 标签 |
 |-----------|------|------|-------|------|
-| ⭐ Tajima's D | 1989 | O(n * L) | O(L) | `neutrality-test` `selection` `classic` |
+| Tajima's D | 1989 | O(n * L) | O(L) | `neutrality-test` `selection` `classic` |
 | PCAdapt | 2016 | O(n * m * k) | O(n * m) | `selection` `pca` `outlier-detection` |
 | Selscan | 2014 | O(n * m) | O(n * m) | `selection` `haplotype` `ihs` |
 | HapFLK | 2013 | O(n * m * K) | O(m * K) | `selection` `haplotype` `population-differentiation` |
@@ -481,7 +424,6 @@ python -m awesome_bioinfo stats
 
 
 ### 空间组学 <a id="空间组学"></a>
-<a href="#目录">↑ 返回顶部</a>
 
 **空间转录组学**
 
@@ -505,13 +447,12 @@ python -m awesome_bioinfo stats
 
 
 ### 图基因组学 <a id="图基因组学"></a>
-<a href="#目录">↑ 返回顶部</a>
 
 **变异图**
 
 | 算法 | 年份 | 时间复杂度 | 空间复杂度 | 标签 |
 |-----------|------|------|-------|------|
-| 🆕 PanVC | 2023 | O(n * m) | O(n) | `pangenome` `variant-calling` `genotyping` |
+| PanVC | 2023 | O(n * m) | O(n) | `pangenome` `variant-calling` `genotyping` |
 | GraphAligner | 2019 | O(n * d) | O(n) | `graph-alignment` `long-read` `variation-graph` |
 | VG (Variation Graph) | 2017 | O(n log n) | O(n) | `variation-graph` `alignment` `variant-calling` |
 | GCSA2 | 2017 | O(n) | O(n) | `indexing` `k-mer` `compressed-suffix-array` |
@@ -527,13 +468,12 @@ python -m awesome_bioinfo stats
 
 
 ### 蛋白质语言模型 <a id="蛋白质语言模型"></a>
-<a href="#目录">↑ 返回顶部</a>
 
 **蛋白质功能预测**
 
 | 算法 | 年份 | 时间复杂度 | 空间复杂度 | 标签 |
 |-----------|------|------|-------|------|
-| 🆕 RFdiffusion | 2023 | O(n^2 * T) | O(n^2) | `diffusion-model` `protein-design` `structure-generation` |
+| RFdiffusion | 2023 | O(n^2 * T) | O(n^2) | `diffusion-model` `protein-design` `structure-generation` |
 | ProteinMPNN | 2022 | O(n^2 * d) | O(n^2) | `protein-design` `inverse-folding` `graph-neural-network` |
 | ESM-1v | 2021 | O(n^2 * d) | O(n^2) | `variant-effect` `zero-shot` `pathogenicity` |
 | ProGen | 2020 | O(n^2 * d) | O(n^2) | `generative` `protein-design` `conditional-generation` |
@@ -543,105 +483,33 @@ python -m awesome_bioinfo stats
 
 | 算法 | 年份 | 时间复杂度 | 空间复杂度 | 标签 |
 |-----------|------|------|-------|------|
-| 🆕 Ankh | 2023 | O(n^2 * d) | O(n^2) | `language-model` `lightweight` `efficient` |
+| Ankh | 2023 | O(n^2 * d) | O(n^2) | `language-model` `lightweight` `efficient` |
 | ESM-2 | 2022 | O(n^2 * d) | O(n^2) | `language-model` `transformer` `representation-learning` |
 | ProtTrans | 2021 | O(n^2 * d) | O(n^2) | `language-model` `transfer-learning` `representation-learning` |
 | ProtBERT | 2020 | O(n^2 * d) | O(n^2) | `language-model` `bert` `sequence-embedding` |
 
 
 
----
+## 贡献
 
-## 🛠️ CLI 命令
+算法数据在 `data/algorithms/`，分类定义在 `data/categories.yaml`。`README.md` 由模板生成，请不要手工编辑；修改数据或模板后运行：
 
 ```bash
-# 搜索算法
-python -m awesome_bioinfo search "alignment"
-
-# 查看算法详情
-python -m awesome_bioinfo info smith-waterman
-
-# 对比两个算法
-python -m awesome_bioinfo compare smith-waterman needleman-wunsch
-
-# 导出数据为 JSON
-python -m awesome_bioinfo export --format json > algorithms.json
-
-# 生成 README
+python -m awesome_bioinfo validate
 python -m awesome_bioinfo generate
 ```
 
----
+更多规则见 [贡献指南](CONTRIBUTING.md)。
 
-## 📚 资源
+## 引用
 
-### 学习平台
-- [Rosalind](http://rosalind.info/) — 生物信息学算法练习
-- [NCBI](https://www.ncbi.nlm.nih.gov/) — 美国国家生物技术信息中心
-- [EBI](https://www.ebi.ac.uk/) — 欧洲生物信息学研究所
+引用元数据见 [CITATION.cff](CITATION.cff)。
 
-### 工具与社区
-- [Bioconductor](https://www.bioconductor.org/) — R 生物信息学工具集
-- [Galaxy](https://usegalaxy.org/) — 开放分析平台
-- [BioStars](https://www.biostars.org/) — 生物信息学问答社区
-- [scverse](https://scverse.org/) — 单细胞 Python 生态
+## 许可证
 
----
+本项目以 [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) 发布，可以自由复制、修改、分发和用于商业用途。
 
-## 🤝 贡献
+## 相关项目
 
-欢迎贡献！详见[贡献指南](CONTRIBUTING.md)。
-
-### 贡献方式
-
-- 🆕 **添加新算法**
-- 📝 **改进描述**
-- 🔗 **补充参考文献**
-- 🐛 **报告与修复问题**
-- 📚 **完善文档**
-
----
-
-## 📚 引用 <a id="citation"></a>
-
-如在研究中使用了本项目，可引用为：
-
-```bibtex
-@software{awesome_bioinfo_algorithms,
-  title = {Awesome Bioinformatics Algorithms},
-  author = {{holtwood-genomics Community}},
-  year = {2025},
-  url = {https://github.com/holtwood-genomics/awesome-bioinfo-algorithms}
-}
-```
-
-更多引用格式见 [CITATION.cff](CITATION.cff)。
-
----
-
-## 📄 许可证
-
-<p align="center">
-  <a href="https://creativecommons.org/publicdomain/zero/1.0/">
-    <img src="https://licensebuttons.net/p/zero/1.0/88x31.png" alt="CC0">
-  </a>
-</p>
-
-本项目采用 [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)（公有领域）许可。
-
-您可以自由地：
-- ✅ 复制、修改、分发
-- ✅ 用于商业用途
-- ✅ 无需署名
-
-## 🔗 相关项目
-
-- [wiki-bioinfo](https://github.com/holtwood-genomics/wiki-bioinfo) — 生物信息学体系化知识库（连续阅读的知识地图）
-- [micos-2024](https://github.com/holtwood-genomics/micos-2024) — 宏基因组学端到端分析流程
-
----
-
-<p align="center">
-  <b>Made with ❤️ by the community</b><br>
-  © 2025-2026 <a href="https://github.com/holtwood-genomics">holtwood-genomics</a> Community
-</p>
+- [wiki-bioinfo](https://github.com/holtwood-genomics/wiki-bioinfo)：面向中文读者的生物信息学知识库
+- [micos-2024](https://github.com/holtwood-genomics/micos-2024)：宏基因组分析流程
